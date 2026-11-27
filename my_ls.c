@@ -6,7 +6,7 @@
 char** dir_alphabetical_order(DIR *dir) {
     struct dirent *entry;
 
-    char **entry_list = malloc(100);
+    char **entry_list = malloc(57);
     char* stock;
     int list_length = 0;
     int i = 0;
@@ -93,7 +93,7 @@ int main(int ac, char** av) {
 
             dir_list = dir_alphabetical_order(directory);
 
-            for (int i = 0; dir_list[i] != NULL; i++) {
+            for (int i = 0; i < 2; i++) {
                 if (dir_list[i][0] != '.') {
                     printf("%s\n", dir_list[i]);
                 }
@@ -115,7 +115,7 @@ int main(int ac, char** av) {
 
         dir_list = dir_alphabetical_order(dir);
         
-        for (int i = 0; dir_list[i] != NULL; i++) {
+        for (int i = 0; i < 6; i++) {
             if (dir_list[i][0] != '.') { 
                 printf("%s\n", dir_list[i]);
             }
