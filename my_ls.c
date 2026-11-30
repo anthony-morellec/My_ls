@@ -3,7 +3,7 @@
 #include <sys/stat.h>
 #include <dirent.h>
 
-char** dir_alphabetical_order(DIR *dir, int option_index) {
+char** dir_order(DIR *dir, int option_index) {
     struct dirent *entry;
 
     char **entry_list = malloc(100);
@@ -23,8 +23,21 @@ char** dir_alphabetical_order(DIR *dir, int option_index) {
     while (check < list_length - 1) {
         check = 0;
         i = 0;
+
+        struct stat date_mod_fichier1;
+        struct stat date_mod_fichier2;
+        
         while (entry_list[i] != NULL && entry_list[i+1] != NULL) {
-            if (entry_list[i][0] > entry_list[i+1][0])
+            stat(entry_list[i], &date_mod_fichier1);
+            stat(entry_list[i+1], &date_mod_fichier2);
+
+            if (stat(entry_list[i], &date_mod_fichier1) == -1 || stat(entry_list[i+1], &date_mod_fichier2) == -1) {
+                printf("error");
+                return 0;
+            }
+        
+            // "my_ls" et "." même seconde besoin millisecondes
+            if ((entry_list[i][0] > entry_list[i+1][0] && option_index < 2) || (date_mod_fichier1.st_mtimespec.tv_sec < date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_sec != date_mod_fichier2.st_mtimespec.tv_sec && option_index >= 2))
             {
                 stock = entry_list[i+1];
                 entry_list[i+1] = entry_list[i];
@@ -47,7 +60,6 @@ int ls_options(char** av/*, struct dirent *entry, DIR *dir*/) {
     while (av[av_index] != 0 && av[av_index][0] == '-'){
         for (int av_index_index = 1; av[av_index][av_index_index] != 0; av_index_index++) {
             if (av[av_index][av_index_index] == 'a') {
-                printf("-a\n");
                 if (option_index == 2) {
                     option_index = 3;
                 }
@@ -56,7 +68,6 @@ int ls_options(char** av/*, struct dirent *entry, DIR *dir*/) {
                 }
             }
             else if (av[av_index][av_index_index] == 't') {
-                printf("-t\n");
                 if (option_index == 1) {
                     option_index = 3;
                 }
@@ -76,22 +87,10 @@ int ls_options(char** av/*, struct dirent *entry, DIR *dir*/) {
 }
 
 int main(int ac, char** av) {
-    // struct stat u;
-    // stat("test", &u);
-
-    // if (stat("test", &u) == -1) {
-    //     printf("error");
-    //     return 0;
-    // }
-
-    // printf("Taille : %ld octets\n", (long) u.st_size);
-
-    // struct dirent *entry;
-
     char** dir_list;
 
     if (ac > 1) {
-        int av_index = 2;
+        int av_index = 3;
         int option_index = ls_options(av);
 
         int av_index_stock = av_index;
@@ -108,7 +107,7 @@ int main(int ac, char** av) {
                     return 0;
                 }
 
-                dir_list = dir_alphabetical_order(directory, option_index);
+                dir_list = dir_order(directory, option_index);
 
                 for (int i = 0; dir_list[i] != NULL; i++) {
                     printf("%s\n", dir_list[i]);
@@ -129,7 +128,7 @@ int main(int ac, char** av) {
                 return 0;
             }
 
-            dir_list = dir_alphabetical_order(dir, option_index);
+            dir_list = dir_order(dir, option_index);
             
             for (int i = 0; dir_list[i] != NULL; i++) {
                 printf("%s\n", dir_list[i]);
@@ -145,7 +144,7 @@ int main(int ac, char** av) {
             return 0;
         }
 
-        dir_list = dir_alphabetical_order(dir, 0);
+        dir_list = dir_order(dir, 0);
         
         for (int i = 0; dir_list[i] != NULL; i++) {
             if (dir_list[i][0] != '.') { 
