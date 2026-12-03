@@ -1,7 +1,7 @@
 char** dir_order(DIR *dir, int option_index) {
     struct dirent *entry;
 
-    char **entry_list = malloc();
+    char **entry_list = malloc(64);
     char* stock;
     int list_length = 0;
     int i = 0;
