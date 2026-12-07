@@ -25,11 +25,15 @@ char** dir_order(DIR *dir, int option_index) {
             stat(entry_list[i], &date_mod_fichier1);
             stat(entry_list[i+1], &date_mod_fichier2);
 
-            if (stat(entry_list[i], &date_mod_fichier1) == -1 || stat(entry_list[i+1], &date_mod_fichier2) == -1) {
-                printf("error\n");
+            // printf("%d\n", i);
+            if (stat(entry_list[i], &date_mod_fichier1) == -1) {
+                printf("error fichier 1\n");
                 return 0;
             }
-        
+            else if (stat(entry_list[i+1], &date_mod_fichier2) == -1) {
+                printf("error fichier 2\n");
+                return 0;
+            }
             //                      alphabéthique                                                                                                   date de modification seconde                                                                                                                                       date de modification nanoseconde
             if ((entry_list[i][0] > entry_list[i+1][0] && option_index < 2) || (((date_mod_fichier1.st_mtimespec.tv_sec < date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_sec != date_mod_fichier2.st_mtimespec.tv_sec) || (date_mod_fichier1.st_mtimespec.tv_sec == date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_nsec < date_mod_fichier2.st_mtimespec.tv_nsec)) && option_index >= 2))
             {

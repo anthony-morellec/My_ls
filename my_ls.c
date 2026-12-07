@@ -6,7 +6,7 @@
 
 int main(int ac, char** av) {
     char** dir_list;
-    int av_index = 0;
+    int av_index = 1;
     int dir_index = 0;
     int option_index = 0;
 
@@ -21,19 +21,21 @@ int main(int ac, char** av) {
     
     int av_index_stock = av_index;
 
-    printf("ac : %d, av_index : %d, dir_index : %d\n", ac, av_index, dir_index);
+    printf("ac : %d, av_index : %d, dir_index : %d\n\n", ac, av_index, dir_index);
 
     while (av_index < ac || dir_index < 1) {
         if (ac - av_index_stock > 1) {
-            printf("%s:\n", av[av_index]);
+            printf("%s:\n\n", av[av_index]);
         }
 
         DIR *dir;
 
         if (ac > av_index) {
+            printf("dir index\n\n");
             dir = opendir(av[av_index]);
         }
         else {
+            printf("dir .\n\n");
             dir = opendir(".");
         }
 
