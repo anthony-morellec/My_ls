@@ -6,23 +6,27 @@ int my_strlen(char* str) {
     return length;
 }
 
-char *my_strcat(char *string1, char *string2) {
-    int length = my_strlen(string1);
-    int i =0;
-
-    printf("string1 : %s\n\n", string1);
-        printf("length : %d\n\n", length);
-
-    for (i = 0; string2[i] != 0; i++) {
-        printf("string2[i] : %c\n\n", string2[i]);
-        string1[length + i] = string2[i];
-        printf("string1[length + i] : %c\n\n", string1[length + i]);
+char *my_strdup(char* string) {
+    char *copy = malloc(my_strlen(string));
+    if (copy == NULL) return NULL;
+    
+    for (int index = 0; string[index] != 0; index++) {
+        copy[index] = string[index];
     }
 
-    printf("urgh : %c\n\n", string1[length + i]);
+    return copy;
+}
 
-    printf("wtf : %s\n\n", string1);
-    return string1;
+char *my_strcat(char *string1, char *string2) {
+    int length = my_strlen(string1);
+    char *string_dup = my_strdup(string1);
+
+    for (int i = 0; string2[i] != 0; i++) {
+        string_dup[length + i] = string2[i];
+    }
+
+    printf("string : %s\n\n", string_dup);
+    return string_dup;
 }
 
 char** dir_order(DIR *dir, char *dir_string, int option_index) {
@@ -50,6 +54,8 @@ char** dir_order(DIR *dir, char *dir_string, int option_index) {
 
         while (entry_list[i] != NULL && entry_list[i+1] != NULL && i < list_length - 1) {
             char *entry_string1 = my_strcat(my_strcat(dir_string, "/"), entry_list[i]);
+            printf("entry_string1 : %s\n\n", entry_string1);
+
             char *entry_string2 = my_strcat(my_strcat(dir_string, "/"), entry_list[i+1]);
 
             printf("entry_string1 : %s\n\n", entry_string1);
@@ -57,8 +63,7 @@ char** dir_order(DIR *dir, char *dir_string, int option_index) {
 
             stat(entry_string1, &date_mod_fichier1);
             stat(entry_string2, &date_mod_fichier2);
-
-            printf("%d\n", i);
+            
             if (stat(entry_string1, &date_mod_fichier1) == -1 || stat(entry_string2, &date_mod_fichier2) == -1) {
                 printf("error\n");
                 return 0;
