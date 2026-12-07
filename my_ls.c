@@ -29,14 +29,17 @@ int main(int ac, char** av) {
         }
 
         DIR *dir;
+        char *dir_string;
 
         if (ac > av_index) {
             printf("dir index\n\n");
             dir = opendir(av[av_index]);
+            dir_string = av[av_index];
         }
         else {
             printf("dir .\n\n");
             dir = opendir(".");
+            dir_string = ".";
         }
 
         if (dir == NULL) {
@@ -44,7 +47,7 @@ int main(int ac, char** av) {
             return 0;
         }
 
-        dir_list = dir_order(dir, option_index);
+        dir_list = dir_order(dir, dir_string, option_index);
 
         if (dir_list == NULL) {
             return 0;
