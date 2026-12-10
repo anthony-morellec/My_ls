@@ -2,7 +2,7 @@ CC      = gcc
 CFLAGS  = -Wall -Wextra -Werror -g3 -fsanitize=address
 TARGET  = my_ls
 OBJECTS = my_ls.c
-FUNCTIONS = -o ls_functions ls_functions.c -o my_functions my_functions.c
+FUNCTIONS = ls_functions.c my_functions.c
 
 all : fclean $(TARGET)
 

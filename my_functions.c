@@ -19,15 +19,18 @@ char *my_strdup(char* string) {
 }
 
 char *my_strcat(char *string1, char *string2) {
-    int length1 = my_strlen(string1);
-    char *string_dup = my_strdup(string1);
+    int length = 0;
+    int i = 0;
+    for (length = 0; string1[length] != 0; length++);
 
-    for (int i = 0; string2[i] != 0; i++) {
-        string_dup[length1 + i] = string2[i];
+    for (i = 0; string2[i] != 0; i++) {
+        string1[length + i] = string2[i];
+        printf("string2 : %c\n\n", string2[i]);
     }
+    string1[length + i] = '\0';
 
-    printf("string : %s\n\n", string_dup);
-    return string_dup;
+    printf("string : %s\n\n", string1);
+    return string1;
 }
 
 void my_memset(char *buff, char c, int size){

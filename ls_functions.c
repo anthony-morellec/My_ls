@@ -82,12 +82,16 @@ char** dir_order(DIR *dir, char *dir_string, int option_index) {
 
         
         while (entry_list[i] != NULL && entry_list[i+1] != NULL) {
-            char *entry_string1 = my_strcat(my_strcat(dir_string, "/"), entry_list[i]);
+            char *entry_string1 = secure_malloc(my_strlen(dir_string) + 1 + my_strlen(entry_list[i]) + 1);
+            char *entry_string2 = secure_malloc(my_strlen(dir_string) + 1 + my_strlen(entry_list[i+1]) + 1);
+
+            entry_string1 = my_strcat(my_strcat(dir_string, "/"), entry_list[i]);
+
             printf("entry_string1 : %s %s\n\n", entry_string1, entry_list[i + 1]);
             
             // printf("DIR-STRING : %s\n\n", dir_string);
 
-            char *entry_string2 = my_strcat(my_strcat(dir_string, "/"), entry_list[i+1]);
+            entry_string2 = my_strcat(my_strcat(dir_string, "/"), entry_list[i+1]);
 
             printf("entry_string1 : %s\n\n", entry_string1);
             printf("entry_string2 : %s\n\n", entry_string2);
@@ -114,6 +118,8 @@ char** dir_order(DIR *dir, char *dir_string, int option_index) {
                 check++;
             }
             i++;
+            free(entry_string1);
+            free(entry_string2);
         }
     }
 
