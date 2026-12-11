@@ -19,18 +19,30 @@ char *my_strdup(char* string) {
 }
 
 char *my_strcat(char *string1, char *string2) {
-    int length = 0;
+    int length1 = 0;
+    int length2 = 0;
     int i = 0;
-    for (length = 0; string1[length] != 0; length++);
+    for (length1 = 0; string1[length1] != 0; length1++);
+    for (length2 = 0; string2[length2] != 0; length2++);
+
+    char *cpy = malloc(length1 + length2 + 1);
+
+    if (cpy == NULL) {
+        return NULL;
+    }
+
+    for (int index = 0; string1[index] != 0; index++) {
+        cpy[index] = string1[index];
+    }
 
     for (i = 0; string2[i] != 0; i++) {
-        string1[length + i] = string2[i];
-        printf("string2 : %c\n\n", string2[i]);
+        cpy[length1 + i] = string2[i];
+        // printf("string2 : %c\n\n", string2[i]);
     }
-    string1[length + i] = '\0';
+    cpy[length1 + length2 + 1] = '\0';
 
-    printf("string : %s\n\n", string1);
-    return string1;
+    // printf("string : %s\n\n", string1);
+    return cpy;
 }
 
 void my_memset(char *buff, char c, int size){

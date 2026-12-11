@@ -21,7 +21,7 @@ int main(int ac, char** av) {
     
     int av_index_stock = av_index;
 
-    printf("ac : %d, av_index : %d, dir_index : %d\n\n", ac, av_index, dir_index);
+    // printf("ac : %d, av_index : %d, dir_index : %d\n\n", ac, av_index, dir_index);
 
     while (av_index < ac || dir_index < 1) {
         if (ac - av_index_stock > 1) {
@@ -32,12 +32,12 @@ int main(int ac, char** av) {
         char *dir_string;
 
         if (ac > av_index) {
-            printf("dir index\n\n");
+            // printf("dir index\n\n");
             dir = opendir(av[av_index]);
             dir_string = av[av_index];
         }
         else {
-            printf("dir .\n\n");
+            // printf("dir .\n\n");
             dir = opendir(".");
             dir_string = ".";
         }
@@ -57,6 +57,8 @@ int main(int ac, char** av) {
             printf("%s\n", dir_list[dir_index]);
         }
         
+        free(dir_list);
+
         closedir(dir);
 
         if (ac - av_index > 1) {
