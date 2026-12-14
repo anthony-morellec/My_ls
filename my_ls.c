@@ -29,7 +29,7 @@ int main(int ac, char** av) {
         }
 
         DIR *dir;
-        char *dir_string;
+        char *dir_string = malloc(20);
 
         if (ac > av_index) {
             // printf("dir index\n\n");

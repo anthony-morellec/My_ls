@@ -48,6 +48,14 @@ int ls_options(char** av) {
     return option_index;
 }
 
+int upper_into_lower(char character) {
+    if (character >= 'A' && character <= 'Z') {
+        character -= 20;
+    }
+
+    return character;
+}
+
 char *secure_malloc(int size) {
     printf("size : %d\n\n", size);
     char *buff = malloc(size);
@@ -106,7 +114,7 @@ char** dir_order(DIR *dir, char *dir_string, int option_index) {
             }
         
             //                      alphabéthique                                                                                                   date de modification seconde                                                                                                                                       date de modification nanoseconde
-            if ((entry_list[i][0] > entry_list[i+1][0] && option_index < 2) || (((date_mod_fichier1.st_mtimespec.tv_sec < date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_sec != date_mod_fichier2.st_mtimespec.tv_sec) || (date_mod_fichier1.st_mtimespec.tv_sec == date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_nsec < date_mod_fichier2.st_mtimespec.tv_nsec)) && option_index >= 2))
+            if ((upper_into_lower(entry_list[i][0]) > upper_into_lower(entry_list[i+1][0]) && option_index < 2) || (((date_mod_fichier1.st_mtimespec.tv_sec < date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_sec != date_mod_fichier2.st_mtimespec.tv_sec) || (date_mod_fichier1.st_mtimespec.tv_sec == date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_nsec < date_mod_fichier2.st_mtimespec.tv_nsec)) && option_index >= 2))
             {
                 stock = entry_list[i+1];
                 entry_list[i+1] = entry_list[i];
@@ -116,8 +124,6 @@ char** dir_order(DIR *dir, char *dir_string, int option_index) {
                 check++;
             }
             i++;
-            free(entry_string1);
-            free(entry_string2);
         }
     }
 

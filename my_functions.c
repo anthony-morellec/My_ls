@@ -39,7 +39,7 @@ char *my_strcat(char *string1, char *string2) {
         cpy[length1 + i] = string2[i];
         // printf("string2 : %c\n\n", string2[i]);
     }
-    cpy[length1 + length2 + 1] = '\0';
+    cpy[length1 + length2] = '\0';  
 
     // printf("string : %s\n\n", string1);
     return cpy;
