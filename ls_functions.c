@@ -68,7 +68,7 @@ char *secure_malloc(int size) {
 char** dir_order(DIR *dir, char *dir_string, int option_index) {
     struct dirent *entry;
 
-    char **entry_list = malloc(100);
+    char **entry_list = malloc(150);
     char* stock;
     int list_length = 0;
     int i = 0;
