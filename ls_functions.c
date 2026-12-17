@@ -50,10 +50,22 @@ int ls_options(char** av) {
 
 int upper_into_lower(char character) {
     if (character >= 'A' && character <= 'Z') {
-        character -= 20;
+        character += 32;
     }
 
     return character;
+}
+
+int alphabetical_order(char *string1, char *string2) {
+    int i = 0;
+
+    for (i = 0; upper_into_lower(string1[i]) == upper_into_lower(string2[i]); i++);
+
+    if (upper_into_lower(string1[i]) > upper_into_lower(string2[i])) {
+        return 1;
+    }
+
+    return 0;
 }
 
 char *secure_malloc(int size) {
@@ -112,9 +124,9 @@ char** dir_order(DIR *dir, char *dir_string, int option_index) {
                 printf("error\n");
                 return 0;
             }
-        
+            
             //                      alphabéthique                                                                                                   date de modification seconde                                                                                                                                       date de modification nanoseconde
-            if ((upper_into_lower(entry_list[i][0]) > upper_into_lower(entry_list[i+1][0]) && option_index < 2) || (((date_mod_fichier1.st_mtimespec.tv_sec < date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_sec != date_mod_fichier2.st_mtimespec.tv_sec) || (date_mod_fichier1.st_mtimespec.tv_sec == date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_nsec < date_mod_fichier2.st_mtimespec.tv_nsec)) && option_index >= 2))
+            if ((alphabetical_order(entry_list[i], entry_list[i+1]) == 1 && option_index < 2) || (((date_mod_fichier1.st_mtimespec.tv_sec < date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_sec != date_mod_fichier2.st_mtimespec.tv_sec) || (date_mod_fichier1.st_mtimespec.tv_sec == date_mod_fichier2.st_mtimespec.tv_sec && date_mod_fichier1.st_mtimespec.tv_nsec < date_mod_fichier2.st_mtimespec.tv_nsec)) && option_index >= 2))
             {
                 stock = entry_list[i+1];
                 entry_list[i+1] = entry_list[i];
