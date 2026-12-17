@@ -6,6 +6,8 @@
 #ifndef FUNCTION_H
 #define FUNCTION_H
 
+#define FLAG_A = 1
+
 void my_memset(char *buff, char c, int size);
 
 void my_bzero(char *buff, int size);

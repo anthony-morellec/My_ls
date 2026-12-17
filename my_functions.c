@@ -9,7 +9,7 @@ int my_strlen(char* str) {
 }
 
 char *my_strdup(char* string) {
-    char *copy = secure_malloc(my_strlen(string));
+    char *copy = secure_malloc(my_strlen(string) + 1);
     
     for (int index = 0; string[index] != 0; index++) {
         copy[index] = string[index];
@@ -23,9 +23,7 @@ char *my_strcat(char *string1, char *string2) {
     int length2 = 0;
     int i = 0;
     for (length1 = 0; string1[length1] != 0; length1++);
-    for (length2 = 0; string2[length2] != 0; length2++) {
-        printf("string2 : %c\n\n",string2[length2]);
-    }
+    for (length2 = 0; string2[length2] != 0; length2++);
 
     char *cpy = malloc(length1 + length2 + 1);
 

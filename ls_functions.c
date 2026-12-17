@@ -80,7 +80,7 @@ char *secure_malloc(int size) {
 char** dir_order(DIR *dir, char *dir_string, int option_index) {
     struct dirent *entry;
 
-    char **entry_list = malloc(150);
+    char **entry_list = malloc(12 + 1);
     char* stock;
     int list_length = 0;
     int i = 0;
@@ -88,11 +88,19 @@ char** dir_order(DIR *dir, char *dir_string, int option_index) {
 
     while ((entry = readdir(dir)) != NULL) {
         if (entry->d_name[0] != '.' || option_index == 1 || option_index == 3) {
-            entry_list[i] = entry->d_name;
+            // printf("i : %d \n\n", i);
+            // printf("d_name : %s \n\n", entry->d_name);
+            entry_list[i] = my_strdup(entry->d_name);
+            // printf("entry_list : %s \n\n", entry_list[i]);
+            // printf("len : %d \n\n", my_strlen(entry_list[i]));
+            entry_list[i][my_strlen(entry_list[i])] = '\0';
             list_length++;
             i++;
         }
     }
+
+    printf("i : %d\n\n", i);
+    entry_list[i + 1] = NULL;
 
     while (check < list_length - 1) {
         check = 0;
