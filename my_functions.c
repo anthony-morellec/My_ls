@@ -37,20 +37,8 @@ char *my_strcat(char *string1, char *string2) {
 
     for (i = 0; string2[i] != 0; i++) {
         cpy[length1 + i] = string2[i];
-        // printf("string2 : %c\n\n", string2[i]);
     }
     cpy[length1 + length2] = '\0';  
 
-    // printf("string : %s\n\n", string1);
     return cpy;
-}
-
-void my_memset(char *buff, char c, int size){
-    for (int index = 0 ; index < size ; index += 1) {
-        buff[index] = c;
-    }
-}
-
-void my_bzero(char *buff, int size) {
-    my_memset(buff, 0, size);
 }

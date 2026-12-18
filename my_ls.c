@@ -21,25 +21,20 @@ int main(int ac, char** av) {
     
     int av_index_stock = av_index;
 
-    // printf("ac : %d, av_index : %d, dir_index : %d\n\n", ac, av_index, dir_index);
-
     while (av_index < ac || dir_index < 1) {
         if (ac - av_index_stock > 1) {
             printf("%s:\n\n", av[av_index]);
         }
 
-        DIR *dir;
-        char *dir_string = malloc(20);
-
+        char *dir;
+        
         if (ac > av_index) {
-            // printf("dir index\n\n");
-            dir = opendir(av[av_index]);
-            dir_string = av[av_index];
+            dir = secure_malloc(my_strlen(av[av_index]) + 1);
+            dir = av[av_index];
         }
         else {
-            // printf("dir .\n\n");
-            dir = opendir(".");
-            dir_string = ".";
+            dir = secure_malloc(my_strlen(".") + 1);
+            dir = ".";
         }
 
         if (dir == NULL) {
@@ -47,7 +42,7 @@ int main(int ac, char** av) {
             return 0;
         }
 
-        dir_list = dir_order(dir, dir_string, option_index);
+        dir_list = dir_order(dir, option_index);
 
         if (dir_list == NULL) {
             return 0;
@@ -56,10 +51,7 @@ int main(int ac, char** av) {
         for (int dir_index = 0; dir_list[dir_index] != NULL; dir_index++) {
             printf("%s\n", dir_list[dir_index]);
         }
-        
         free(dir_list);
-
-        closedir(dir);
 
         if (ac - av_index > 1) {
             printf("\n");
